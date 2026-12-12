@@ -88,9 +88,9 @@ export class GameScene extends Phaser.Scene {
     preload() {
         this.load.path = '../assets/images/';
 
-        this.load.image('background1', 'zaxxon background 1.png');
-        this.load.image('background2', 'zaxxon background 2.png');
-        this.load.image('background3', 'zaxxon background 3.png');
+        this.load.image('background1', 'zaxxon_background_1.png');
+        this.load.image('background2', 'zaxxon_background_2.png');
+        this.load.image('background3', 'zaxxon_background_3.png');
         this.load.image('H', 'H.png');
         this.load.image('L', 'L.png');
 
@@ -100,17 +100,17 @@ export class GameScene extends Phaser.Scene {
 
         this.load.path = '../assets/spritesheets/';
         this.load.image('zap', 'zap.png');
-        this.load.spritesheet('wall_sprites', 'wall sprites.png', {
+        this.load.spritesheet('wall_sprites', 'wall_sprites.png', {
             frameWidth: 32,
             frameHeight: 33
         });
 
-        this.load.spritesheet('enemy_cannons', 'enemy cannons.png', {
+        this.load.spritesheet('enemy_cannons', 'enemy_cannons.png', {
             frameWidth: 29,
             frameHeight: 24
         });
 
-        this.load.spritesheet('enemy_ship', 'enemy ship.png', {
+        this.load.spritesheet('enemy_ship', 'enemy_ship.png', {
             frameWidth: 25,
             frameHeight: 17
         });
@@ -122,11 +122,11 @@ export class GameScene extends Phaser.Scene {
             frameWidth: 56,
             frameHeight: 67
         });
-        this.load.spritesheet('boss_missile', 'boss missile.png', {
+        this.load.spritesheet('boss_missile', 'boss_missile.png', {
             frameWidth: 30,
             frameHeight: 23
         });
-        this.load.spritesheet('ground_enemies', 'ground enemies.png', {
+        this.load.spritesheet('ground_enemies', 'ground_enemies.png', {
             frameWidth: 30,
             frameHeight: 30
         });
@@ -134,11 +134,11 @@ export class GameScene extends Phaser.Scene {
             frameWidth: 32,
             frameHeight: 33
         });
-        this.load.spritesheet('green_burst', 'green burst.png', {
+        this.load.spritesheet('green_burst', 'green_burst.png', {
             frameWidth: 16,
             frameHeight: 9
         });
-        this.load.spritesheet('red_burst', 'red burst.png', {
+        this.load.spritesheet('red_burst', 'red_burst.png', {
             frameWidth: 12,
             frameHeight: 7
         });
@@ -1401,20 +1401,26 @@ export class GameScene extends Phaser.Scene {
             y: (y - background.y) / background.scaleY + background.height / 2
         });
         if (background_sections[index].isSpace) {
-            return { level: 2 + 3 * (background.courseLap || 0), isSpace: true,
-                player: { x: 0, y: 3, z: this.altitude }, walls: [], obstacles: [] };
+            return {
+                level: 2 + 3 * (background.courseLap || 0), isSpace: true,
+                player: { x: 0, y: 3, z: this.altitude }, walls: [], obstacles: []
+            };
         }
         const player = this.levelThreePointToMap(sourcePoint(this.player.x, this.player.y + this.altitude));
         const obstacles = [...this.levelThreeRadar.obstacles];
         for (const zapper of this.zappers) {
             const point = this.levelThreePointToMap(zapper.sourcePoint);
-            obstacles.push({ active: true, mapColumn: point.x, mapRow: point.y,
-                obstacleHeight: 120, radarColor: 0x00ffff });
+            obstacles.push({
+                active: true, mapColumn: point.x, mapRow: point.y,
+                obstacleHeight: 120, radarColor: 0x00ffff
+            });
         }
         if (this.boss && this.boss.active) {
             const point = this.levelThreePointToMap(sourcePoint(this.boss.x, this.boss.y + this.boss.altitude));
-            obstacles.push({ active: true, mapColumn: point.x, mapRow: point.y,
-                obstacleHeight: this.boss.altitude, radarColor: 0xff66ff });
+            obstacles.push({
+                active: true, mapColumn: point.x, mapRow: point.y,
+                obstacleHeight: this.boss.altitude, radarColor: 0xff66ff
+            });
         }
         return { level: 3 + 3 * (background.courseLap || 0), player: { ...player, z: this.altitude }, walls: this.levelThreeRadar.walls, obstacles };
     }
